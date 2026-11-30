@@ -30,6 +30,9 @@ TIPS
 3. Fry one test donut first; if rings shrink when cut, rest dough 10 min."""
 
 def main() -> None:
+    # The sealed gate accepts only UTF-8 text of 1 to 1000 characters.
+    if not 1 <= len(ENTRY) <= 1000:
+        raise SystemExit(f"entry is {len(ENTRY)} chars, outside the 1-1000 gate")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
